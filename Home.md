@@ -1,6 +1,9 @@
-# P13_MinimalPairApp
+# Vocal Trainer
 
 ## Presentation
+
+Vocal Trainer is a web application for french speaking users who want to improve their
+english (american) oral comprehension.
 
 ### Compatibility
 
@@ -37,18 +40,27 @@ https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API#Browser_compatib
 
 ## Installation
 
-
-### Install on Debian 
+### Get the repository
 
 Pull this repository.
 
-#### PostgreSQL Database
+### PostgreSQL Database
+
+#### On Debian
 
     apt install postgresql postgresql-client
+
+#### On Windows or MacOS
+
+Get the installer on the official page.
 
 #### Dependencies
 
     pip install -r requirements.txt
+
+/!\ On MacOS, you might need to add Postgres on path :
+
+    export PATH=$PATH:/Library/PostgreSQL/<version>/bin 
     
 #### Get the database ready
 
@@ -69,14 +81,13 @@ Tests are configured to run on chrome driver. Download the chrome driver
 matching the version currently installed on your computer :
 https://chromedriver.chromium.org/downloads
 
-We provides the __run_tests.sh__ file which will executes tests for each app and will generate
-the coverage report.
+We provide the __run_tests.sh__ file which will executes tests for each app and will generate
+the coverage report (line breaks are in unix format).
 
 Note : We chose to run tests separately for each application. The reason is that a common
-database setUp has been define in order to be used by all TestCas classes without having
+database setUp has been defined in order to be used by all TestCas classes without having
 to recreate instances everytime (or almost!). However, Selenium classes does not 
 support it well. The first Selenium class test will use it, but the data persistence is lost
 for all Selenium classes which run after.
 Having one Selenium class by application, running it separately makes this problem obsolete.
 Otherwise, one solution is to recreate the necessary instances in the Selenium class SetUp.
-
